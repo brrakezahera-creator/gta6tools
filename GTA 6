@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA 6 Tools - Ultimate Full Power</title>
+<meta name="description" content="Ultimate GTA 6 tools online with AI Tips, Leaderboard, Confetti, Sound, Dark/Light mode, and interactive gameplay features.">
+
+<!-- Favicon -->
+<link rel="icon" href="https://img.icons8.com/color/48/000000/rockstar-games.png" type="image/png">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<!-- Particles.js -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<!-- Canvas Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<style>
+/* ==== Reset ==== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif;}
+body { background:#0a0a0a; color:#fff; overflow-x:hidden; transition:0.3s;}
+h1,h2 { color:#ff4d4d; margin-bottom:15px;}
+p { margin-top:10px; font-weight:bold; }
+#particles-js { position: fixed; width:100%; height:100%; z-index:-1; top:0; left:0; }
+
+/* ==== Dark/Light Mode ==== */
+body.light-mode { background:#f5f5f5; color:#111;}
+body.light-mode section { box-shadow:0 0 25px rgba(0,0,0,0.1);}
+body.light-mode button { background:#111; color:#fff;}
+body.light-mode nav a { color:#111; }
+
+/* Navbar */
+nav { position:sticky; top:0; display:flex; gap:10px; margin-bottom:30px; flex-wrap:wrap; z-index:2;}
+nav a { color:#fff; text-decoration:none; font-weight:bold; padding:10px 15px; border-radius:5px; background:linear-gradient(90deg,#ff4d4d,#ff7f50); transition:0.3s;}
+nav a:hover { transform:scale(1.1); background:linear-gradient(90deg,#ff7f50,#ff4d4d); }
+
+/* Sections */
+section { margin-bottom:50px; padding:30px; border-radius:20px; transition:0.3s; box-shadow:0 0 25px rgba(255,255,255,0.2);}
+#name { background: linear-gradient(135deg,#ff4d4d,#ff8c00); }
+#money { background: linear-gradient(135deg,#4caf50,#81c784); }
+#map { background: linear-gradient(135deg,#2196f3,#64b5f6); }
+#vehicle { background: linear-gradient(135deg,#9c27b0,#ba68c8); }
+#mission { background: linear-gradient(135deg,#ffeb3b,#ffc107); color:#000; }
+
+/* Buttons & Inputs */
+button { background-color:#fff; color:#000; border:none; padding:12px 20px; margin:5px 0; cursor:pointer; border-radius:10px; font-weight:bold; transition:0.3s;}
+button:hover { background-color:#f0f0f0; transform:scale(1.08);}
+input { padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ccc; width:100%; max-width:300px; transition:0.3s;}
+input:hover { border-color:#ff4d4d; }
+
+/* Icons */
+.icon { margin-right:10px; transition:0.3s;}
+.icon:hover { transform:scale(1.3); }
+
+/* AI Tips Box */
+.ai-box { background:rgba(0,0,0,0.5); padding:10px; border-radius:10px; margin-top:10px; font-size:14px; animation:fadeIn 1s ease;}
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+/* Leaderboard */
+#leaderboard { margin-top:20px; border-radius:10px; padding:15px; background:rgba(0,0,0,0.4);}
+#leaderboard ul { list-style:none; }
+#leaderboard li { padding:5px 0; }
+
+/* Social Share */
+.share { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+.share a { display:flex; align-items:center; gap:5px; padding:10px 15px; border-radius:10px; color:#fff; text-decoration:none; font-weight:bold; transition:0.3s;}
+.share a:hover { transform:scale(1.1); }
+.facebook { background:#3b5998; }
+.twitter { background:#1da1f2; }
+.tiktok { background:#000; color:#fff; }
+
+/* Footer */
+footer { text-align:center; margin-top:60px; font-size:14px; color:#aaa; }
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div id="particles-js"></div>
+
+<!-- Dark/Light Toggle -->
+<button style="position:fixed;top:10px;right:10px;z-index:10;" onclick="toggleMode()">Toggle Dark/Light</button>
+
+<!-- Logo + Title -->
+<h1><img src="https://img.icons8.com/color/48/000000/rockstar-games.png" alt="GTA Logo" style="vertical-align:middle; margin-right:10px;">GTA 6 Tools Ultimate AI <i class="fas fa-robot icon"></i></h1>
+<p>Full interactive GTA 6 tools with AI Tips, Leaderboard, Confetti, Sound & Dark/Light Mode!</p>
+
+<!-- Navbar -->
+<nav>
+  <a href="#name"><i class="fas fa-user icon"></i>Name Generator</a>
+  <a href="#money"><i class="fas fa-dollar-sign icon"></i>Mission Calculator</a>
+  <a href="#map"><i class="fas fa-map icon"></i>Map Estimator</a>
+  <a href="#vehicle"><i class="fas fa-car icon"></i>Vehicle Calculator</a>
+  <a href="#mission"><i class="fas fa-random icon"></i>Random Mission</a>
+</nav>
+
+<!-- 1️⃣ Name Generator -->
+<section id="name">
+<h2><i class="fas fa-user icon"></i>Character Name Generator</h2>
+<button onclick="generateName(); launchConfetti(); showTip('name'); addScore('name');">Generate Name</button>
+<p id="nameResult"></p>
+<div id="nameTip" class="ai-box"></div>
+</section>
+
+<!-- 2️⃣ Mission Money Calculator -->
+<section id="money">
+<h2><i class="fas fa-dollar-sign icon"></i>Mission Money Calculator</h2>
+<input type="number" id="missionMoney" placeholder="Enter mission reward ($)">
+<button onclick="calculateMoney(); launchConfetti(); showTip('money'); addScore('money');">Calculate Total</button>
+<p id="moneyResult"></p>
+<div id="moneyTip" class="ai-box"></div>
+</section>
+
+<!-- 3️⃣ Map Distance Estimator -->
+<section id="map">
+<h2><i class="fas fa-map icon"></i>Map Distance Estimator</h2>
+<input type="number" id="distanceKm" placeholder="Enter distance (km)">
+<button onclick="calculateTime(); launchConfetti(); showTip('map'); addScore('map');">Estimate Time</button>
+<p id="timeResult"></p>
+<div id="mapTip" class="ai-box"></div>
+</section>
+
+<!-- 4️⃣ Vehicle Cost Calculator -->
+<section id="vehicle">
+<h2><i class="fas fa-car icon"></i>Vehicle Cost Calculator</h2>
+<input type="number" id="vehiclePrice" placeholder="Enter vehicle price ($)">
+<button onclick="calculateVehicleTax(); launchConfetti(); showTip('vehicle'); addScore('vehicle');">Calculate Tax</button>
+<p id="vehicleResult"></p>
+<div id="vehicleTip" class="ai-box"></div>
+</section>
+
+<!-- 5️⃣ Random Mission Selector -->
+<section id="mission">
+<h2><i class="fas fa-random icon"></i>Random Mission Selector</h2>
+<button onclick="randomMission(); launchConfetti(); showTip('mission'); playSound(); addScore('mission');">Pick a Mission</button>
+<p id="missionResult"></p>
+<div id="missionTip" class="ai-box"></div>
+</section>
+
+<!-- Leaderboard -->
+<section id="leaderboard">
+<h2><i class="fas fa-trophy icon"></i>Leaderboard</h2>
+<ul id="scoresList"></ul>
+</section>
+
+<!-- Social Share -->
+<div class="share">
+  <a href="#" class="facebook"><i class="fab fa-facebook-f"></i> Share</a>
+  <a href="#" class="twitter"><i class="fab fa-twitter"></i> Tweet</a>
+  <a href="#" class="tiktok"><i class="fab fa-tiktok"></i> TikTok</a>
+</div>
+
+<footer>
+&copy; 2026 GTA 6 Tools Ultimate. All rights reserved.
+</footer>
+
+<script>
+// Dark/Light Mode
+function toggleMode(){ document.body.classList.toggle('light-mode'); }
+
+// Names
+const names=["Tony Blaze","Victor Cruz","Luna Vega","Marco Santos","Diego King","Alex Hunter","Maya Reyes","Jax Sterling"];
+function generateName(){ const random=names[Math.floor(Math.random()*names.length)]; document.getElementById("nameResult").innerText=random; }
+
+// Money
+function calculateMoney(){ const reward=Number(document.getElementById("missionMoney").value); const total=reward*5; document.getElementById("moneyResult").innerText=`You earn: $${total}`; }
+
+// Map
+function calculateTime(){ const km=Number(document.getElementById("distanceKm").value); const speed=60; const time=(km/speed).toFixed(2); document.getElementById("timeResult").innerText=`Estimated travel time: ${time} hours`; }
+
+// Vehicle
+function calculateVehicleTax(){ const price=Number(document.getElementById("vehiclePrice").value); const tax=(price*0.15).toFixed(2); document.getElementById("vehicleResult").innerText=`Total cost with tax: $${(price+Number(tax)).toFixed(2)}`; }
+
+// Random Mission + Sound
+const missions=["Bank Heist","Car Theft","Drug Deal","Assassination","Delivery","Rescue Hostage"];
+function randomMission(){ const mission=missions[Math.floor(Math.random()*missions.length)]; document.getElementById("missionResult").innerText=mission; }
+function playSound(){ const audio=new Audio("https://freesound.org/data/previews/66/66717_931655-lq.mp3"); audio.play(); }
+
+// AI Tips + Quotes
+const tips={ name:"Tip: Combine first and last names for unique characters!", money:"Tip: Focus on high-reward missions to maximize earnings.", map:"Tip: Use vehicles to cut travel time by half.", vehicle:"Tip: Luxury cars cost more tax, plan wisely.", mission:"Tip: Random missions keep gameplay exciting!" };
+const quotes=["“Keep pushing forward!”","“Plan your moves wisely!”","“Every mission counts!”","“Success is in the details!”","“Stay sharp, stay alive!”"];
+function showTip(section){ const tip=tips[section]; const quote=quotes[Math.floor(Math.random()*quotes.length)]; document.getElementById(section+'Tip').innerText=tip+" "+quote; }
+
+// Confetti
+function launchConfetti(){ confetti({ particleCount:50, spread:70, origin:{y:0.6} }); }
+
+// Leaderboard
+let scores=JSON.parse(localStorage.getItem("leaderboard"))||{};
+function addScore(section){ scores[section]=(scores[section]||0)+1; localStorage.setItem("leaderboard",JSON.stringify(scores)); renderScores();}
+function renderScores(){ const list=document.getElementById("scoresList"); list.innerHTML=""; for(const key in scores){ const li=document.createElement("li"); li.innerText=`${key}: ${scores[key]} pts`; list.appendChild(li);} }
+renderScores();
+
+// Particles
+particlesJS("particles-js",{
+"particles":{"number":{"value":100,"density":{"enable":true,"value_area":900}},"color":{"value":["#ff4d4d","#4caf50","#2196f3","#ffc107","#9c27b0"]},"shape":{"type":"circle"},"opacity":{"value":0.3},"size":{"value":3},"line_linked":{"enable":true,"distance":150,"color":"#fff","opacity":0.1,"width":1},"move":{"enable":true,"speed":1.5,"direction":"none","random":true,"straight":false}},
+"interactivity":{"detect_on":"canvas","events":{"onhover":{"enable":true,"mode":"repulse"},"onclick":{"enable":true,"mode":"push"}},"modes":{"repulse":{"distance":120},"push":{"particles_nb":6}}},
+"retina_detect":true
+});
+</script>
+
+</body>
+</html>
